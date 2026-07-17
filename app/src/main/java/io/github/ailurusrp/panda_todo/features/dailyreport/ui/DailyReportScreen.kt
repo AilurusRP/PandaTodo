@@ -1,7 +1,10 @@
 package io.github.ailurusrp.panda_todo.features.dailyreport.ui
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -90,9 +93,11 @@ fun DailyReportScreen(navController: NavController) {
                     items(
                         items = viewModel.getAllDailyReports().reversed()
                     ) { dailyReport ->
-                        Text(dailyReport.creationDate, fontSize = 18.sp)
-                        Text(dailyReport.completedTasks.joinToString("\n"), fontSize = 18.sp)
-                        Spacer(modifier = Modifier.height(18.dp))
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            Text(dailyReport.creationDate, fontSize = 18.sp)
+                            Text(dailyReport.completedTasks.joinToString("\n"), fontSize = 18.sp)
+                            Spacer(modifier = Modifier.height(18.dp))
+                        }
                     }
                 }
             }
