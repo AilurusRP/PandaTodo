@@ -31,31 +31,31 @@ fun HomeList(
                         FilterMenuOptions.CompletedTasks -> true
                     }
                 },
-            key = { task -> task.id.toString() }
+            key = { task -> task.id }
         ) { task ->
             RecurringTaskItem(task)
         }
 
         items(
-            items = taskWithDeadlineData.sortedBy { it.deadlineDate }.filter { it ->
+            items = taskWithDeadlineData.sortedBy { it.deadlineDate }.filter {
                 it.completed == when (filter) {
                     FilterMenuOptions.OpenTasks -> false
                     FilterMenuOptions.CompletedTasks -> true
                 }
             },
-            key = { task -> task.id.toString() }
+            key = { task -> task.id }
         ) { task ->
             TaskWithDeadlineItem(task)
         }
 
         items(
-            items = basicTaskData.filter { it ->
+            items = basicTaskData.reversed().filter {
                 it.completed == when (filter) {
                     FilterMenuOptions.OpenTasks -> false
                     FilterMenuOptions.CompletedTasks -> true
                 }
             },
-            key = { task -> task.id.toString() }
+            key = { task -> task.id }
         ) { task ->
             BasicTaskItem(task)
         }
