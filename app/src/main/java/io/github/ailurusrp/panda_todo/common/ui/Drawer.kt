@@ -158,6 +158,7 @@ fun Drawer(currentView: Views, navController: NavController) {
                                 .clickable(
                                     onClick = {
                                         selectedView = view
+                                        navController.popBackStack()
                                         navController.navigate(view.nav)
                                     }
                                 ),
