@@ -14,6 +14,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,7 +29,6 @@ import androidx.compose.ui.unit.sp
 import io.github.ailurusrp.panda_todo.features.home.data.database.homeDatabaseConfig
 import io.github.ailurusrp.panda_todo.features.home.data.model.BasicTaskRealm
 import io.github.ailurusrp.panda_todo.features.home.data.model.Task
-import io.github.ailurusrp.panda_todo.common.ui.theme.LightGray
 import io.realm.kotlin.Realm
 import io.realm.kotlin.ext.query
 import io.realm.kotlin.types.RealmUUID
@@ -45,11 +45,11 @@ fun HomeListItem(
     val menuExpanded = remember { mutableStateOf(false) }
 
     Surface(
-        color = Color.White,
+        color = MaterialTheme.colorScheme.background,
         modifier = Modifier
             .fillMaxSize(),
         border = BorderStroke(
-            width = 0.1.dp, color = LightGray
+            width = 0.1.dp, color = MaterialTheme.colorScheme.outlineVariant
         )
     ) {
         Column {
@@ -60,7 +60,11 @@ fun HomeListItem(
                 Checkbox(
                     checked = taskChecked.value,
                     onCheckedChange = onCheckedChange,
-                    colors = CheckboxDefaults.colors(checkedColor = Color.Gray)
+                    colors = CheckboxDefaults.colors(
+                        checkedColor = MaterialTheme.colorScheme.onBackground.copy(
+                            alpha = .5f
+                        )
+                    )
                 )
 
                 Box(modifier = Modifier.weight(1f)) {
@@ -80,16 +84,26 @@ fun HomeListItem(
                     DropdownMenu(
                         expanded = menuExpanded.value,
                         onDismissRequest = { menuExpanded.value = false },
-                        modifier = Modifier.background(color = Color.White)
+                        modifier = Modifier.background(color = MaterialTheme.colorScheme.surface)
                     ) {
                         DropdownMenuItem(
                             onClick = {},
-                            text = { Text("Edit Task") },
+                            text = {
+                                Text(
+                                    "Edit Task",
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            },
                         )
 
                         DropdownMenuItem(
                             onClick = { onDeleteTask(RealmUUID.from(taskData.id)) },
-                            text = { Text("Delete Task") }
+                            text = {
+                                Text(
+                                    "Delete Task",
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         )
                     }
                 }

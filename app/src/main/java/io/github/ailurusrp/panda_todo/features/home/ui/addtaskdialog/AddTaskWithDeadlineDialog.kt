@@ -17,6 +17,7 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
@@ -28,24 +29,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.ailurusrp.panda_todo.common.utils.DateUtils
-import io.github.ailurusrp.panda_todo.features.home.data.database.homeDatabaseConfig
-import io.github.ailurusrp.panda_todo.features.home.data.model.BasicTask
-import io.github.ailurusrp.panda_todo.features.home.data.model.BasicTaskRealm
-import io.github.ailurusrp.panda_todo.features.home.data.model.TaskWithDeadline
 import io.github.ailurusrp.panda_todo.features.home.data.model.TaskWithDeadlineRealm
 import io.github.ailurusrp.panda_todo.features.home.ui.HomeViewModel
 import io.github.ailurusrp.panda_todo.features.home.ui.HomeViewModelFactory
-import io.github.ailurusrp.panda_todo.features.home.ui.homelist.TaskWithDeadlineItem
-import io.realm.kotlin.Realm
-import java.text.SimpleDateFormat
 import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 @Composable
 fun AddTaskWithDeadlineDialog(
@@ -86,7 +77,7 @@ fun AddTaskWithDeadlineDialog(
                         .border(
                             BorderStroke(
                                 width = 1.dp,
-                                color = Color.Companion.Black
+                                color = MaterialTheme.colorScheme.outline
                             )
                         )
                         .height(32.dp)
@@ -138,23 +129,23 @@ fun DatePickerModal(
                 }
                 onDismiss()
             }) {
-                Text("OK", color = Color.Black)
+                Text("OK", color = MaterialTheme.colorScheme.onSurface)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = Color.Black)
+                Text("Cancel", color = MaterialTheme.colorScheme.onSurface)
             }
         }
     ) {
         DatePicker(
             state = datePickerState,
             colors = DatePickerDefaults.colors(
-                selectedYearContainerColor = Color.Gray,
-                selectedDayContainerColor = Color.Gray,
-                todayDateBorderColor = Color.Gray,
-                todayContentColor = Color.Gray,
-                currentYearContentColor = Color.Gray
+                selectedYearContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .5f),
+                selectedDayContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .5f),
+                todayDateBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .5f),
+                todayContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .5f),
+                currentYearContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .5f)
             )
         )
     }

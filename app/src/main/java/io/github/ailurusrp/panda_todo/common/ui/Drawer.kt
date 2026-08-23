@@ -17,6 +17,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,7 +30,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -127,7 +127,7 @@ fun Drawer(currentView: Views, navController: NavController) {
         )
     }
 
-    ModalDrawerSheet(drawerContainerColor = Color.White) {
+    ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier
                 .fillMaxWidth(.75f)
@@ -145,7 +145,7 @@ fun Drawer(currentView: Views, navController: NavController) {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(36.dp)
-                                .background(color = Color.LightGray.copy(alpha = .4f)),
+                                .background(color = MaterialTheme.colorScheme.secondary),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(fontSize = 20.sp, text = view.text)
@@ -172,7 +172,7 @@ fun Drawer(currentView: Views, navController: NavController) {
         }
 
         HorizontalDivider(
-            color = Color.LightGray,
+            color = MaterialTheme.colorScheme.outlineVariant,
             thickness = .5.dp,
             modifier = Modifier.fillMaxWidth(0.75f)
         )
@@ -189,8 +189,8 @@ fun Drawer(currentView: Views, navController: NavController) {
                 },
                 modifier = Modifier.width(100.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.LightGray,
-                    contentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 ),
                 shape = RoundedCornerShape(4.dp)
             ) { Text("Export") }
@@ -199,8 +199,8 @@ fun Drawer(currentView: Views, navController: NavController) {
                 onClick = { importLauncher.launch(arrayOf("application/json")) },
                 modifier = Modifier.width(100.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.LightGray,
-                    contentColor = Color.Black
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 ),
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
             ) { Text("Import") }

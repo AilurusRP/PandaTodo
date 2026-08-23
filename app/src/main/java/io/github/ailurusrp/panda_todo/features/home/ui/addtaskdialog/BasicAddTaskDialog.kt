@@ -14,11 +14,11 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,11 +63,11 @@ fun BasicAddTaskDialog(
                             onOk(newTaskName.text.toString())
                             onDialogStatusChange(null)
                         }
-                    ) { Text("Ok", color = Color.Black) }
+                    ) { Text("Ok", color = MaterialTheme.colorScheme.onSurface) }
 
                     TextButton(
                         onClick = { onDialogStatusChange(null) }
-                    ) { Text("Cancel", color = Color.Black) }
+                    ) { Text("Cancel", color = MaterialTheme.colorScheme.onSurface) }
                 }
             }
         }
@@ -78,7 +78,7 @@ fun BasicAddTaskDialog(
 fun DialogTextField(state: TextFieldState) {
     BasicTextField(
         state = state,
-        textStyle = TextStyle(fontSize = 16.sp),
+        textStyle = TextStyle(fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface),
         decorator = { innerTextField ->
             Column {
                 Box(modifier = Modifier.padding(10.dp)) {
@@ -90,7 +90,7 @@ fun DialogTextField(state: TextFieldState) {
                         modifier = Modifier
                             .height(1.dp)
                             .fillMaxWidth()
-                            .background(color = Color.Companion.Black)
+                            .background(color = MaterialTheme.colorScheme.outline)
                     )
                 }
             }

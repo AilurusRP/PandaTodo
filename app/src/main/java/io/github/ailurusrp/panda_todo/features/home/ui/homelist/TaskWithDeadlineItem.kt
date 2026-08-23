@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -50,7 +51,8 @@ fun TaskWithDeadlineItem(
                     "Deadline: ${DateUtils.format(taskData.deadlineDate)}",
                     modifier = Modifier
                         .height(24.dp),
-                    fontSize = 14.sp, color = Color.Gray
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = .5f)
                 )
             }
         },

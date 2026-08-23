@@ -14,6 +14,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import io.github.ailurusrp.panda_todo.common.ui.LocalSnackbarHostState
+import io.github.ailurusrp.panda_todo.common.ui.theme.PandaTodoTheme
 import io.github.ailurusrp.panda_todo.features.dailyreport.ui.DailyReportScreen
 import io.github.ailurusrp.panda_todo.features.home.ui.HomeScreen
 
@@ -22,7 +23,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            PandaTodo()
+            PandaTodoTheme {
+                PandaTodo()
+            }
         }
     }
 }
