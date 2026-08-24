@@ -54,7 +54,8 @@ fun RecurringTaskItem(
                     "Reset Interval: ${ResetInterval.valueOf(taskData.resetInterval).text}",
                     modifier = Modifier
                         .height(24.dp),
-                    fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = .5f)
                 )
             }
             Row(
