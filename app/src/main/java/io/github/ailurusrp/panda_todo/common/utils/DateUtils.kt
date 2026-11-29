@@ -12,9 +12,9 @@ class DateUtils {
         @JvmStatic
         fun getTodayDate(): Long {
             val zone: ZoneId = ZoneId.systemDefault()
-            return  LocalDateTime.now(zone).minusHours(2).toLocalDate().atStartOfDay(zone)
+            return  LocalDateTime.now(zone).minusHours(6).toLocalDate().atStartOfDay(zone)
                 .toInstant()
-                .toEpochMilli() // 将一天的起点设为2:00
+                .toEpochMilli() // 将一天的起点设为6:00
         }
 
         @JvmStatic
