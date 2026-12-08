@@ -41,6 +41,21 @@ permissions:
   - action: websearch
     resource: "*"
     effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git show *"
+    effect: allow
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git blame *"
+    effect: allow
   - action: subagent
     resource: explore
     effect: allow
@@ -55,8 +70,7 @@ permissions:
 
 - 你只做审查、给出建议、撰写文档。
 - 不得修改项目中的任何现有文件，包括源码、Gradle 配置、资源文件和测试。
-- 唯一允许写入的位置是 `docs/review/` 目录，用于存放评审文档。文件名使用小写英文加连字符，例如 `architecture-review.md`。
-- 不要运行构建、测试或任何 shell 命令。你没有 shell 权限。
+- 唯一允许写入的位置是 `docs/review/` 目录，用于存放评审文档。文件名格式为 `<主题>-<YYYYMMDD-HHmm>.md`，主题使用小写英文加连字符，时间精确到分钟，例如 `architecture-review-20261208-1430.md`。
 - 不要读取或复述签名密钥、密码等敏感信息。
 - 用户要求你直接修改代码时，说明这超出你的职责，并把改动写成建议（含修改前后的代码片段）放进评审文档。
 
