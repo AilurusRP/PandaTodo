@@ -1,8 +1,6 @@
 package io.github.ailurusrp.panda_todo.features.home.ui
 
 import android.annotation.SuppressLint
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.DrawerValue
@@ -21,9 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -51,8 +46,6 @@ fun HomeScreen(
 
     val globalSnackbar = LocalSnackbarHostState.current
 
-    val isDark = isSystemInDarkTheme()
-
     LaunchedEffect(uiState.isDrawerOpen) {
         if (uiState.isDrawerOpen) drawerState.open()
         else drawerState.close()
@@ -61,8 +54,7 @@ fun HomeScreen(
     LaunchedEffect(uiState.isRecurringTaskLoading) {
         uiState.recurringTaskData.forEach { taskData ->
             if (taskData.needUpdateCompletionStatus) {
-                viewModel.updateRecurringTaskCompletionState(RealmUUID.from(taskData.id), false)
-                viewModel.updateRecurringTaskCompletionDate(RealmUUID.from(taskData.id), null)
+                viewModel.updateRecurringTaskCompletion(RealmUUID.from(taskData.id), false, null)
             }
         }
     }

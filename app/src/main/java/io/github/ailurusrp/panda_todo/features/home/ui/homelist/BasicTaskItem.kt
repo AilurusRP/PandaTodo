@@ -7,13 +7,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.ailurusrp.panda_todo.common.utils.DateUtils
 import io.github.ailurusrp.panda_todo.features.dailyreport.ui.DailyReportViewModel
 import io.github.ailurusrp.panda_todo.features.dailyreport.ui.DailyReportViewModelFactory
-import io.github.ailurusrp.panda_todo.features.home.data.database.homeDatabaseConfig
 import io.github.ailurusrp.panda_todo.features.home.data.model.BasicTask
-import io.github.ailurusrp.panda_todo.features.home.data.model.BasicTaskRealm
 import io.github.ailurusrp.panda_todo.features.home.ui.HomeViewModel
 import io.github.ailurusrp.panda_todo.features.home.ui.HomeViewModelFactory
-import io.realm.kotlin.Realm
-import io.realm.kotlin.ext.query
 import io.realm.kotlin.types.RealmUUID
 
 @Composable
@@ -31,44 +27,29 @@ fun BasicTaskItem(
         taskData,
         taskChecked = taskChecked,
 
-        onCheckedChange = {
-            if (taskChecked.value) {
+        onCheckedChange = { newTaskCheckedState ->
+            if (taskChecked.value && !newTaskCheckedState) {
                 dailyReportViewModel.deleteCompletedTaskFromDailyReport(
                     DateUtils.format(
                         DateUtils.getTodayDate()
                     ), taskData.name
                 )
-            } else {
+            } else if (!taskChecked.value && newTaskCheckedState) {
                 dailyReportViewModel.addNewCompletedTaskToDailyReportOrAddDailyReport(
                     DateUtils.format(
                         DateUtils.getTodayDate()
                     ), taskData.name
                 )
+            } else {
+                throw Error("TaskCheckedStateError")
             }
 
-            val realm = Realm.open(homeDatabaseConfig)
-            try {
-                realm.query<BasicTaskRealm>(
-                    "id == $0",
-                    RealmUUID.from(taskData.id)
-                ).first().find()?.also { task ->
-                    realm.writeBlocking {
-                        if (findLatest(task)?.completed != null) {
-                            if (findLatest(task)?.completed == true) {
-                                findLatest(task)?.completed = false
-                                findLatest(task)?.completionDate = null
-                                taskChecked.value = false
-                            } else {
-                                findLatest(task)?.completed = true
-                                findLatest(task)?.completionDate = DateUtils.getTodayDate()
-                                taskChecked.value = true
-                            }
-                        }
-                    }
-                }
-            } finally {
-                realm.close()
-            }
+            viewModel.updateBasicTaskCompletion(
+                RealmUUID.from(taskData.id),
+                newTaskCheckedState,
+                if (newTaskCheckedState) DateUtils.getTodayDate() else null
+            )
+            taskChecked.value = newTaskCheckedState
         },
 
         onDeleteTask = viewModel::deleteBasicTask

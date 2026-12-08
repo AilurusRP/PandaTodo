@@ -75,21 +75,30 @@ class TaskRepository(
         }
     }
 
-    suspend fun updateRecurringTaskCompletionState(id: RealmUUID, newState: Boolean) =
-        updateById<RecurringTaskRealm>(id) { completed = newState }
+    suspend fun updateRecurringTaskCompletion(id: RealmUUID, completed: Boolean, date: Long?) {
+        realm.write {
+            query<RecurringTaskRealm>("id == $0", id).first().find()?.apply {
+                this.completed = completed
+                completionDate = date
+            }
+        }
+    }
 
-    suspend fun updateTaskWithDeadlineCompletionState(id: RealmUUID, newState: Boolean) =
-        updateById<TaskWithDeadlineRealm>(id) { completed = newState }
+    suspend fun updateTaskWithDeadlineCompletion(id: RealmUUID, completed: Boolean, date: Long?) {
+        realm.write {
+            query<TaskWithDeadlineRealm>("id == $0", id).first().find()?.apply {
+                this.completed = completed
+                completionDate = date
+            }
+        }
+    }
 
-    suspend fun updateBasicTaskCompletionState(id: RealmUUID, newState: Boolean) =
-        updateById<BasicTaskRealm>(id) { completed = newState }
-
-    suspend fun updateRecurringTaskCompletionDate(id: RealmUUID, newDate: Long?) =
-        updateById<RecurringTaskRealm>(id) { completionDate = newDate }
-
-    suspend fun updateTaskWithDeadlineCompletionDate(id: RealmUUID, newDate: Long?) =
-        updateById<TaskWithDeadlineRealm>(id) { completionDate = newDate }
-
-    suspend fun updateBasicTaskCompletionDate(id: RealmUUID, newDate: Long?) =
-        updateById<BasicTaskRealm>(id) { completionDate = newDate }
+    suspend fun updateBasicTaskCompletion(id: RealmUUID, completed: Boolean, date: Long?) {
+        realm.write {
+            query<BasicTaskRealm>("id == $0", id).first().find()?.apply {
+                this.completed = completed
+                completionDate = date
+            }
+        }
+    }
 }

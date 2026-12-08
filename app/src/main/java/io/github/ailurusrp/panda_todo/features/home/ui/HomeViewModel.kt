@@ -11,6 +11,7 @@ import io.github.ailurusrp.panda_todo.features.home.data.model.TaskWithDeadlineR
 import io.github.ailurusrp.panda_todo.features.home.data.repository.TaskRepository
 import io.github.ailurusrp.panda_todo.features.home.ui.addtaskdialog.DialogStatus
 import io.realm.kotlin.Realm
+import io.realm.kotlin.ext.query
 import io.realm.kotlin.types.RealmUUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -108,42 +109,23 @@ class HomeViewModel(private val repository: TaskRepository) : ViewModel() {
         }
     }
 
-    fun updateRecurringTaskCompletionState(id: RealmUUID, newState: Boolean) {
+    fun updateRecurringTaskCompletion(id: RealmUUID, completed: Boolean, date: Long?) {
         viewModelScope.launch {
-            repository.updateRecurringTaskCompletionState(id, newState)
+            repository.updateRecurringTaskCompletion(id, completed, date)
         }
     }
 
-    fun updateTaskWithDeadlineCompletionState(id: RealmUUID, newState: Boolean) {
+    fun updateTaskWithDeadlineCompletion(id: RealmUUID, completed: Boolean, date: Long?) {
         viewModelScope.launch {
-            repository.updateTaskWithDeadlineCompletionState(id, newState)
+            repository.updateTaskWithDeadlineCompletion(id, completed, date)
         }
     }
 
-    fun updateBasicTaskCompletionState(id: RealmUUID, newState: Boolean) {
+    fun updateBasicTaskCompletion(id: RealmUUID, completed: Boolean, date: Long?) {
         viewModelScope.launch {
-            repository.updateBasicTaskCompletionState(id, newState)
+            repository.updateBasicTaskCompletion(id, completed, date)
         }
     }
-
-    fun updateRecurringTaskCompletionDate(id: RealmUUID, newDate: Long?) {
-        viewModelScope.launch {
-            repository.updateRecurringTaskCompletionDate(id, newDate)
-        }
-    }
-
-    fun updateTaskWithDeadlineCompletionDate(id: RealmUUID, newDate: Long?) {
-        viewModelScope.launch {
-            repository.updateTaskWithDeadlineCompletionDate(id, newDate)
-        }
-    }
-
-    fun updateBasicTaskCompletionDate(id: RealmUUID, newDate: Long?) {
-        viewModelScope.launch {
-            repository.updateBasicTaskCompletionDate(id, newDate)
-        }
-    }
-
 
     fun changeDrawerState(newState: Boolean) {
         _uiState.update { it.copy(isDrawerOpen = newState) }
